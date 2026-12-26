@@ -1,0 +1,25 @@
+const KEY = 'routine.v1';
+const clone = o => JSON.parse(JSON.stringify(o));
+function load() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  return { settings: Object.assign(clone(DEFAULTS), saved.settings), days: saved.days || {} };
+}
+const state = load();
+function save() {
+  Object.keys(state.days).sort().slice(0, -30).forEach(k => delete state.days[k]);
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { alert('Браузер не даёт сохранить. Открой в обычном (не приватном) окне.'); }
+}
+// День заканчивается в 4 утра: вечер после полуночи остаётся тем же днём.
+function dayKey() {
+  const d = new Date(Date.now() - 4 * 3600e3);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+}
+function today() {
+  const k = dayKey();
+  state.days[k] = Object.assign({ water: 0, meals: {}, snacks: 0, done: { morning: [], evening: [] }, later: { morning: [], evening: [] } }, state.days[k]);
+  return state.days[k];
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+const $ = id => document.getElementById(id);
