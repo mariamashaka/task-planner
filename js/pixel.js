@@ -16,9 +16,12 @@ const ICONS = {
   broom: ['.........aa.','........aa..','.......aa...','......aa....','.....aa.....','....aa......','..aaaaa.....','..bbbbbb....','.bbbbbbb....','.bbbbbbb....','bb.bb.b.....','b..b..b.....'],
   sock: ['...aaaaa....','...awwwa....','...abbba....','...awwwa....','...abbba....','...abbbaa...','..abbbbbba..','.abbbbbbbba.','abbbbbbbbba.','abbbbbbbba..','.abbbbaaa...','..aaaa......'],
   star: ['.....bb.....','.....bb.....','....bbbb....','....bbbb....','bbbbbwbbbbbb','.bbbwbbbbbb.','..bbbbbbbb..','...bbbbbb...','..bbbbbbbb..','..bbb..bbb..','.bbb....bbb.','.b........b.'],
+  yoga: ['.....bb.....','....bbbb....','.....bb.....','....aaaa....','..aaaaaaaa..','.a..aaaa..a.','a...aaaa...a','b...aaaa...b','....a..a....','..aaa..aaa..','aaaaaaaaaaaa','.aaa....aaa.'],
+  talk: ['.aaaaaaaaaa.','acccccccccca','acccccccccca','acbbcbbcbbca','acbbcbbcbbca','acccccccccca','acccccccccca','.aaaaaaaaaa.','..aca.......','..aa........','..a.........','............'],
+  chart: ['a...........','a.......bbb.','a.......bbb.','a.......bbb.','a...ccc.bbb.','a...ccc.bbb.','a...ccc.bbb.','aaa.ccc.bbb.','aaa.ccc.bbb.','aaa.ccc.bbb.','aaa.ccc.bbb.','aaaaaaaaaaaa'],
   gear: ['.....aa.....','..a.aaaa.a..','.aaaaaaaaaa.','..aaa..aaa..','.aaa....aaa.','aaa......aaa','aaa......aaa','.aaa....aaa.','..aaa..aaa..','.aaaaaaaaaa.','..a.aaaa.a..','.....aa.....']
 };
-const ICON_NAMES = { sun: 'солнце', moon: 'луна', drop: 'капля', bowl: 'тарелка', door: 'дверь', lens: 'линза', tooth: 'зуб', wash: 'умывание', shirt: 'одежда', bag: 'сумка', shower: 'душ', sport: 'спорт', earring: 'серёжка', broom: 'метла', sock: 'носок', star: 'звезда', gear: 'шестерёнка' };
+const ICON_NAMES = { sun: 'солнце', moon: 'луна', drop: 'капля', bowl: 'тарелка', door: 'дверь', lens: 'линза', tooth: 'зуб', wash: 'умывание', shirt: 'одежда', bag: 'сумка', shower: 'душ', sport: 'спорт', earring: 'серёжка', broom: 'метла', sock: 'носок', star: 'звезда', gear: 'шестерёнка', yoga: 'йога', talk: 'разговор', chart: 'график' };
 function icon(name, size = 40) {
   const map = ICONS[name] || ICONS.star;
   let r = '';

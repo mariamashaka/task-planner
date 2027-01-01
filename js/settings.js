@@ -4,8 +4,8 @@ function stepList(kind, title) {
     <input class="name" data-f="name" value="${esc(s.name)}" aria-label="Название шага">
     <div class="line">${icon(s.icon, 32)}
       <select data-f="icon" aria-label="Картинка">${Object.keys(ICONS).map(k => `<option value="${k}" ${k === s.icon ? 'selected' : ''}>${ICON_NAMES[k]}</option>`).join('')}</select>
-      <input type="number" min="1" data-f="min" value="${s.min}" aria-label="Минут"> мин
-      <label><input type="checkbox" data-f="must" ${s.must ? 'checked' : ''}> обязательно</label>
+      ${kind === 'day' ? '' : `<input type="number" min="1" data-f="min" value="${s.min}" aria-label="Минут"> мин
+      <label><input type="checkbox" data-f="must" ${s.must ? 'checked' : ''}> обязательно</label>`}
       ${kind === 'morning' && !s.must ? `<label>важность <input type="number" min="1" data-f="pri" value="${s.pri || 9}"></label>` : ''}
       <button class="small" data-a="up" aria-label="Выше">↑</button><button class="small" data-a="down" aria-label="Ниже">↓</button><button class="small" data-a="del">Убрать</button>
     </div></div>`).join('') + `<button class="block soft center" data-add="${kind}">+ Добавить шаг</button>`;
@@ -16,7 +16,7 @@ function draw() {
     <label class="field">Чашка, мл<input type="number" min="50" id="cup" value="${S.cupMl}"></label>
     <label class="field">Вода за день, мл<input type="number" min="250" id="goal" value="${S.goalMl}"></label>
     <label class="field">Еда (через запятую)<input id="meals" value="${esc(S.meals.join(', '))}"></label>
-    ${stepList('morning', 'Утро')}${stepList('evening', 'Вечер')}
+    ${stepList('morning', 'Утро')}${stepList('day', 'День')}${stepList('evening', 'Вечер')}
     <p class="note">Порядок в списке: порядок на экране. Утром в план первыми попадают дополнительные шаги с важностью 1, потом 2 и дальше.</p>
     <button class="block center" id="reset">Вернуть начальные настройки</button>`;
   $('exit').onchange = e => { if (e.target.value) S.exitTime = e.target.value; save(); };

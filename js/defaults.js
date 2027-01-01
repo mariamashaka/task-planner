@@ -21,6 +21,11 @@ const DEFAULTS = {
     { name: 'Прибраться', min: 10, must: false, icon: 'broom' },
     { name: 'Постирать на завтра', min: 5, must: false, icon: 'sock' }
   ],
+  day: [
+    { name: 'Йога', icon: 'yoga' },
+    { name: 'Duolingo', icon: 'talk' },
+    { name: 'Дата-аналитика', icon: 'chart' }
+  ],
   cupMl: 250,
   goalMl: 2000,
   meals: ['Завтрак', 'Обед', 'Ужин']

@@ -19,6 +19,8 @@ function dayKey() {
 function today() {
   const k = dayKey();
   state.days[k] = Object.assign({ water: 0, meals: {}, snacks: 0, done: { morning: [], evening: [] }, later: { morning: [], evening: [] } }, state.days[k]);
+  const done = state.days[k].done;
+  done.day = done.day || [];
   return state.days[k];
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
