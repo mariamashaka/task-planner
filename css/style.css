@@ -35,3 +35,5 @@ input[type=number]{width:92px}
 .note{font-size:15px;margin:8px 0 12px}
 label.field{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--sea);padding:10px 14px;margin-bottom:8px;gap:10px}
 svg{shape-rendering:crispEdges;flex:none}
+.mark{margin-left:auto;font-size:28px;font-weight:800}
+.block b{overflow-wrap:anywhere}
