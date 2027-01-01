@@ -6,6 +6,13 @@ function load() {
   return { settings: Object.assign(clone(DEFAULTS), saved.settings), days: saved.days || {} };
 }
 const state = load();
+// Один раз добавить новую привычку тем, у кого список «День» уже сохранён.
+if (!state.settings.addedMed) {
+  const s = state.settings, name = 'Учёба по медицине';
+  if (!s.day.some(x => x.name === name)) s.day = s.day.concat({ name, icon: 'book' });
+  s.addedMed = true;
+  save();
+}
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { alert('Браузер не даёт сохранить. Открой в обычном (не приватном) окне.'); }

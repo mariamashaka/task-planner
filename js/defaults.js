@@ -24,7 +24,7 @@ const DEFAULTS = {
   day: [
     { name: 'Йога', icon: 'yoga' },
     { name: 'Duolingo', icon: 'talk' },
-    { name: 'Дата-аналитика', icon: 'chart' }
+    { name: 'Дата-аналитика', icon: 'chart' }, { name: 'Учёба по медицине', icon: 'book' }
   ],
   cupMl: 250,
   goalMl: 2000,
