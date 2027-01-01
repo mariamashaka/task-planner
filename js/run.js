@@ -23,4 +23,9 @@ function runSteps(kind, steps, onFinish) {
     day.later[kind] = later.filter(n => n !== s.name).concat(s.name); save(); runSteps(kind, steps, onFinish);
   };
 }
-function resetRun(kind) { const d = today(); d.done[kind] = []; d.later[kind] = []; save(); }
+function resetRun(kind) {
+  const d = today();
+  d.kept = d.kept || {};
+  d.kept[kind] = [...new Set([...(d.kept[kind] || []), ...d.done[kind]])];
+  d.done[kind] = []; d.later[kind] = []; save();
+}

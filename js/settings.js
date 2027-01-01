@@ -28,7 +28,11 @@ function draw() {
     const list = S[el.dataset.k], i = +el.dataset.i;
     el.querySelectorAll('[data-f]').forEach(input => input.onchange = () => {
       const f = input.dataset.f;
+      const old = list[i].name;
       list[i][f] = f === 'must' ? input.checked : f === 'min' || f === 'pri' ? Math.max(1, +input.value || 1) : input.value.trim() || list[i][f];
+      if (f === 'name') Object.values(state.days).forEach(d => [d.done, d.kept, d.later].forEach(x => {
+        if (x && x[el.dataset.k]) x[el.dataset.k] = x[el.dataset.k].map(n => n === old ? list[i].name : n);
+      }));
       save(); draw();
     });
     el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {

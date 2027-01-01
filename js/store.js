@@ -7,9 +7,12 @@ function load() {
 }
 const state = load();
 function save() {
-  Object.keys(state.days).sort().slice(0, -30).forEach(k => delete state.days[k]);
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { alert('Браузер не даёт сохранить. Открой в обычном (не приватном) окне.'); }
+}
+// Отмечено в этот день (вместе с тем, что было до «Начать заново»).
+function marked(d, kind, name) {
+  return !!d && [d.done, d.kept].some(x => x && (x[kind] || []).includes(name));
 }
 // День заканчивается в 4 утра: вечер после полуночи остаётся тем же днём.
 function dayKey() {
